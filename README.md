@@ -24,7 +24,7 @@ From kernel 7.3 the `apple-sep` driver no longer has the `xart_writes` and `prov
 curl -fsSL https://raw.githubusercontent.com/RobbieUK1/m1-macbook-air-microphone-fix/main/install.sh | bash -s -- --accept-xart-writes
 ```
 
-It then installs the same service, loading `apple-sep` without options. This path is not yet confirmed to restore the microphone on every machine; check by recording.
+It then installs the same service, loading `apple-sep` without options. Confirmed to restore live microphone input on an M1 MacBook Air J313 running `7.3.0-11-1-ARCH` (`linux-aurora 7.3.0.aurora11-1`). Check on your own machine by recording.
 
 ## What it changes
 
