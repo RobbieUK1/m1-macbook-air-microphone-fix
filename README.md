@@ -18,7 +18,7 @@ To review the installer first, download it, read it, then run `bash install.sh`.
 
 ### Kernel 7.3 and later (no read-only mode)
 
-From kernel 7.3 the `apple-sep` driver no longer has the `xart_writes` and `provision_keybag` options, so the read-only startup this fix was built around no longer exists. The driver always writes to the Apple xART store, which is shared with macOS. On M1 Macs this rewrites an existing session record, so **macOS Touch ID and keychain unlock may stop working** (the driver's authors treat them as unverified). The installer therefore refuses on these kernels unless you accept that:
+From kernel 7.3 the `apple-sep` driver no longer has the `xart_writes` and `provision_keybag` options, so the read-only startup this fix was built around no longer exists. The driver always writes to the Apple xART store, which is shared with macOS. On M1 Macs this rewrites an existing session record, so **macOS Touch ID and keychain unlock may stop working** (the driver's authors treat them as unverified). The same install command therefore asks you to confirm before continuing (answer `y`). For an unattended install, add `--accept-xart-writes`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/RobbieUK1/m1-macbook-air-microphone-fix/main/install.sh | bash -s -- --accept-xart-writes

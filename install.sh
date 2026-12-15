@@ -65,12 +65,21 @@ if [[ $mode == --check ]]; then
   else
     printf 'Compatible, with a warning: this driver has no read-only mode (kernel 7.3 or later).\n'
     printf 'Installing loads apple-sep normally, which writes to the xART store shared with macOS\n'
-    printf 'and may disable macOS Touch ID. Install with: bash install.sh --accept-xart-writes\n'
+    printf 'and may disable macOS Touch ID. The installer asks before continuing.\n'
   fi
   exit 0
 fi
 if [[ $mode == install && $legacy == 0 && $accept -eq 0 ]]; then
-  fail 'This driver has no read-only mode, so loading it writes to the xART store shared with macOS (macOS Touch ID may stop working). To continue anyway, run: bash install.sh --accept-xart-writes'
+  warning='This driver has no read-only mode, so loading it writes to the xART store shared with macOS (macOS Touch ID may stop working).'
+  # The prompt reads the terminal, so it also works when piped from curl.
+  if { exec 3</dev/tty; } 2>/dev/null; then
+    printf '%s\nContinue? [y/N] ' "$warning" >&2
+    read -r reply <&3 || reply=
+    exec 3<&-
+    [[ $reply == [yY]* ]] || fail 'Cancelled; nothing was changed.'
+  else
+    fail "$warning To continue anyway, run: bash install.sh --accept-xart-writes"
+  fi
 fi
 # The complete privileged payload is supplied on stdin, so curl-to-bash and
 # downloaded copies work equally well. Never download code as administrator.
